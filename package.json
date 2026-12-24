@@ -1,0 +1,19 @@
+{
+  "name": "silver-bank",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "bake": "node tools/bake.mjs",
+    "odds": "node tools/odds.mjs"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d": "0.21.0",
+    "@dimforge/rapier3d-simd": "0.21.0",
+    "@fontsource-variable/outfit": "^5.0.0",
+    "@fontsource/lilita-one": "^5.0.0",
+    "esbuild": "0.28.2",
+    "three": "0.170.0"
+  }
+}

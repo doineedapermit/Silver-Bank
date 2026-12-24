@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0c14">
+<meta name="description" content="Thirteen realistic coin pusher machines in your browser. Play money only.">
+<title>Coin Pusher Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b8801f'/%3E%3Ccircle cx='16' cy='15' r='13' fill='%23f5c84c'/%3E%3Cpath d='M16 6l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L7 13l6-1z' fill='%23a06c12'/%3E%3C/svg%3E">
+<!--HEAD-->
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <button class="ib" id="lobbyBtn" aria-label="All machines"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+    <div class="mn"><button class="ar" id="prev" aria-label="Previous machine">‹</button><button class="nm" id="nameBtn"><b id="mTitle">Coin Pusher Arcade</b><small id="mSub">&nbsp;</small></button><button class="ar" id="next" aria-label="Next machine">›</button></div>
+    <div class="wal" id="wal"><span id="wallet">$0.00</span><button id="addCash" aria-label="Add $10 of play money">+</button></div>
+    <button class="ib" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <main class="stage" id="stage">
+    <canvas id="cv" aria-label="Coin pusher. Drag to aim, tap to drop a coin."></canvas>
+    <div class="meter" id="meter" role="img" aria-label="Bonus cup 0 of 5"><span>Bonus</span><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hint" id="hint">Drag to aim, tap to drop</div>
+    <div class="combo" id="combo" aria-live="polite"></div>
+    <div class="tilt" id="tilt" hidden><div>TILT<small>coins won't pay for a few seconds</small></div></div>
+    <button class="collect" id="collect" hidden>Collect <b id="trayVal">$0.00</b></button>
+    <button class="back" id="back" hidden>‹ Back to machine</button>
+    <div class="load" id="load"><div><b id="lName">Coin Pusher Arcade</b><span id="lt">Loading</span></div></div>
+  </main>
+  <footer class="dock">
+    <button class="key stop" id="stop"><span id="stopL">Skill stop</span><small id="stopS">hold the shelf</small></button>
+    <button class="key drop" id="drop"><span>Drop <span id="cost">25¢</span></span><i id="phase"></i></button>
+    <button class="key" id="bump"><span>Bump</span><small>3 quick = tilt</small></button>
+  </footer>
+  <aside class="side">
+    <section><h2 id="sName">&nbsp;</h2><p id="sTag"></p></section>
+    <dl class="stats"><div><dt>Spent</dt><dd id="stPlayed">$0.00</dd></div><div><dt>Won</dt><dd id="stWon">$0.00</dd></div><div><dt>Coins dropped</dt><dd id="stN">0</dd></div><div><dt>Best cascade</dt><dd id="stBest">0</dd></div></dl>
+    <section><h3>The bonus cup</h3><p id="cupTxt"></p></section>
+    <div class="keys"><kbd>← →</kbd><span>aim</span><kbd>Enter</kbd><span>drop</span><kbd>Space</kbd><span>skill stop</span><kbd>B</kbd><span>bump</span><kbd>C</kbd><span>collect winnings</span><kbd>P</kbd><span>look in the tray</span><kbd>Q E</kbd><span>change machine</span></div>
+  </aside>
+</div>
+<section class="lobby" id="lobby" aria-label="Choose a machine" inert>
+  <header><h1>Pick a machine<small>Play money only. Every machine keeps its coins on this device.</small></h1><button class="ib" id="lobbyClose" aria-label="Close">✕</button></header>
+  <div class="grid" id="grid"></div>
+</section>
+<div class="sheet" id="sheet" inert><div class="pan" role="dialog" aria-label="Settings">
+  <div class="row"><h2>Settings</h2><button class="ib" id="sheetClose" aria-label="Close">✕</button></div>
+  <div class="row"><span>Sound</span><div class="seg" id="sndSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <label class="row"><span>Volume</span><input type="range" id="vol" min="0" max="100"></label>
+  <div class="row"><span>Graphics</span><div class="seg" id="gfxSeg"><button data-v="auto">Auto</button><button data-v="0">Best</button><button data-v="1">High</button><button data-v="2">Fast</button></div></div>
+  <div class="row"><span>This machine</span><button class="btn" id="rackBtn">Re-rack the coins</button></div>
+  <div class="row"><span>Wallet</span><button class="btn" id="walletBtn">Reset to $20</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<!--BODY-->
+</body>
+</html>
