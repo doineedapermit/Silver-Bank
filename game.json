@@ -1,0 +1,14 @@
+{
+  "maker": "doineedapermit",
+  "title": "Coin Pusher Arcade 2",
+  "summary": "Drop coins, time the skill stop and push the pile over. Thirteen machines, all play money.",
+  "entry": "dist/site/index.html",
+  "thumbnail": "thumb.jpg",
+  "tags": [
+    "action"
+  ],
+  "size": [
+    1000,
+    560
+  ]
+}
